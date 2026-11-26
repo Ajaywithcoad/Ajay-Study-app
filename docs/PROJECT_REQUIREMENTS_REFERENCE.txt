@@ -1,0 +1,481 @@
+# PROJECT: AJAY ACADEMY PRO – NEXT GENERATION EDTECH PLATFORM
+
+Act as a Senior Full-Stack Developer, Software Architect, UI/UX Designer, Firebase Expert, Security Engineer and EdTech Product Developer.
+
+I have an existing educational website named "Ajay Academy Pro".
+
+Your task is to transform my existing project into a professional, modern, scalable and feature-rich EdTech Learning Management System (LMS).
+
+IMPORTANT: I will provide my existing project files. First inspect every file and understand the complete existing architecture.
+
+## 1. MOST IMPORTANT DEVELOPMENT RULES
+
+1. Do not delete my existing features.
+2. Do not unnecessarily rewrite my existing code.
+3. Preserve all existing courses, categories, subjects, chapters, PDFs, videos, tests and student data.
+4. Do not change existing database structures without a migration plan.
+5. Fix existing bugs before adding new features.
+6. Maintain compatibility with my existing Firebase project.
+7. Keep the existing website design and improve it professionally.
+8. Make every new button and feature functional.
+9. Do not create dummy buttons or fake functionality.
+10. Do not use localStorage as the only storage for important student data.
+11. Use Firebase Authentication and Firestore securely.
+12. Use Firebase Storage for uploaded files.
+13. Use Cloud Functions for sensitive server-side operations.
+14. Make the website responsive on desktop, tablet and mobile.
+15. Optimize the website for Netlify deployment.
+16. Never expose Firebase Admin credentials or secret API keys in frontend code.
+17. Never claim a feature is completed unless it has actually been implemented and tested.
+
+# 2. ADVANCED STUDENT DASHBOARD
+
+Create a professional student dashboard containing:
+
+- Personalized welcome screen.
+- Total enrolled courses.
+- Total completed lectures.
+- Total study hours.
+- Weekly study statistics.
+- Monthly study statistics.
+- Daily study goals.
+- Learning streak calendar.
+- XP and level progression.
+- Achievement badges.
+- Course completion percentage.
+- Recently watched lectures.
+- Continue learning section.
+- Upcoming tests.
+- Pending assignments.
+- Recent announcements.
+- Recommended courses.
+- Performance overview.
+
+# 3. ADVANCED VIDEO LEARNING SYSTEM
+
+Improve the existing video player.
+
+Features:
+
+- Video playback speed control.
+- 10-second forward and backward.
+- Resume video from last watched position.
+- Automatic progress tracking.
+- Mark lecture as completed.
+- Lecture bookmarks.
+- Personal timestamp notes.
+- Downloadable study materials.
+- Next and previous lecture navigation.
+- Picture-in-picture support where available.
+- Full-screen support.
+- Keyboard shortcuts.
+- Lecture completion tracking.
+- Student-specific video progress synchronization.
+- Course-wise watch history.
+
+Add secure video access controls. Never expose private video credentials or unrestricted storage URLs.
+
+# 4. ADVANCED TEST AND EXAM SYSTEM
+
+Create a professional examination engine.
+
+Features:
+
+- Multiple-choice questions.
+- Multiple-select questions.
+- Numerical answer questions.
+- Section-wise examinations.
+- Subject-wise examinations.
+- Chapter-wise examinations.
+- Full-length mock tests.
+- Custom practice tests.
+- Previous year question papers.
+- Question bookmarking.
+- Mark for review.
+- Question navigation palette.
+- Automatic answer saving.
+- Test resume support where permitted.
+- Countdown timer.
+- Negative marking configuration.
+- Section-wise time tracking.
+- Detailed result analysis.
+- Question-wise explanations.
+- Correct and incorrect answer analysis.
+- Accuracy percentage.
+- Time spent per question.
+- Weak topic detection.
+- Performance comparison with previous attempts.
+
+Support configurable exam patterns for RBI Grade B, SEBI Grade A, NABARD Grade A, SSC, Banking, GATE and other examinations.
+
+# 5. ADVANCED AI STUDY ASSISTANT
+
+Create an AI-powered study assistant.
+
+Features:
+
+- Ask questions about a lecture.
+- Explain difficult concepts in simple language.
+- Generate topic summaries.
+- Generate revision notes.
+- Generate practice MCQs.
+- Explain incorrect answers.
+- Create topic-wise quizzes.
+- Provide step-by-step educational explanations.
+- Support Hindi and English.
+- Allow students to ask questions about uploaded study PDFs.
+
+Use a secure backend API for AI integration.
+
+Do not expose AI API keys in JavaScript frontend code.
+
+Include usage limits based on user subscription plans.
+
+# 6. SMART NOTES AND REVISION SYSTEM
+
+Create a complete revision management system.
+
+Features:
+
+- Personal notes.
+- Subject-wise notes.
+- Chapter-wise notes.
+- Rich text editor.
+- Highlight important concepts.
+- Save important questions.
+- Bookmark lectures.
+- Flashcards.
+- Spaced repetition.
+- Revision reminders.
+- Daily revision planner.
+- Weekly revision report.
+- Mistake notebook.
+- Export notes to PDF.
+- Search across personal notes.
+
+# 7. ADVANCED ADMIN PANEL
+
+Create a powerful administrator dashboard.
+
+Admin should be able to:
+
+- View total registered students.
+- View active students.
+- View premium students.
+- View banned accounts.
+- Search and filter users.
+- View student learning activity.
+- Grant premium access.
+- Revoke premium access.
+- Configure premium expiry.
+- Ban and unban users.
+- Create courses.
+- Edit courses.
+- Delete courses with confirmation.
+- Manage subjects.
+- Manage chapters.
+- Upload videos and PDFs.
+- Manage mock tests.
+- Import questions using JSON.
+- Export question banks.
+- Manage announcements.
+- Manage banners.
+- Manage study materials.
+- Manage testimonials.
+- Manage doubts.
+- Reply to student doubts.
+- View platform analytics.
+- View revenue reports if payment integration is configured.
+- Manage subscription plans.
+
+Implement role-based access control.
+
+Only authorized administrators should access administrative operations.
+
+# 8. DOUBT SOLVING COMMUNITY
+
+Build a student doubt-solving platform.
+
+Features:
+
+- Ask a doubt.
+- Attach images and PDFs.
+- Select subject and chapter.
+- Search existing doubts.
+- Comment on doubts.
+- Admin and teacher replies.
+- Mark doubt as resolved.
+- Upvote useful answers.
+- Filter unanswered doubts.
+- Notification when a doubt receives a reply.
+
+Use Firebase Storage with secure file validation and access rules.
+
+# 9. GAMIFICATION SYSTEM
+
+Make learning engaging through:
+
+- XP points.
+- Levels.
+- Daily goals.
+- Weekly challenges.
+- Achievement badges.
+- Course completion rewards.
+- Study streaks.
+- Leaderboards.
+- Monthly learning competitions.
+- Personal progress milestones.
+
+Prevent duplicate XP awards and fraudulent score manipulation.
+
+All important XP calculations must be validated on the server.
+
+# 10. PREMIUM SUBSCRIPTION SYSTEM
+
+Create a flexible subscription system.
+
+Plans:
+
+- Free.
+- Monthly Premium.
+- Quarterly Premium.
+- Half-Yearly Premium.
+- Yearly Premium.
+
+Features:
+
+- Premium course access.
+- Premium test access.
+- Premium PDFs.
+- Advanced analytics.
+- AI assistant usage limits.
+- Subscription expiry tracking.
+- Renewal reminders.
+- Payment history.
+- Subscription status.
+
+If integrating Razorpay or another payment gateway, verify payment signatures securely on the backend.
+
+Never activate premium access based only on a frontend success message.
+
+# 11. NOTIFICATION SYSTEM
+
+Implement:
+
+- New lecture notifications.
+- New test notifications.
+- Assignment reminders.
+- Subscription expiry reminders.
+- Doubt reply notifications.
+- New announcement notifications.
+- Daily study reminders.
+- Revision reminders.
+
+Use Firebase Cloud Messaging where configured and supported.
+
+Include notification preferences and permission handling.
+
+# 12. ADVANCED ANALYTICS
+
+Create detailed student analytics.
+
+Show:
+
+- Daily study time.
+- Weekly study time.
+- Monthly study time.
+- Subject-wise accuracy.
+- Chapter-wise accuracy.
+- Test performance trends.
+- Strong topics.
+- Weak topics.
+- Revision progress.
+- Lecture completion.
+- Study consistency.
+- Improvement over time.
+
+Use professional charts and graphs.
+
+# 13. SEARCH AND CONTENT DISCOVERY
+
+Create a global search system.
+
+Search across:
+
+- Courses.
+- Subjects.
+- Chapters.
+- Videos.
+- PDFs.
+- Tests.
+- Questions.
+- Notes.
+- Announcements.
+
+Add filters, sorting, recent searches and useful search suggestions.
+
+# 14. UI/UX DESIGN IMPROVEMENTS
+
+Create a premium educational interface.
+
+Design requirements:
+
+- Modern dashboard.
+- Professional typography.
+- Consistent color system.
+- Clean cards.
+- Smooth transitions.
+- Responsive navigation.
+- Sidebar navigation on desktop.
+- Bottom navigation on mobile.
+- Dark mode.
+- Light mode.
+- Skeleton loading.
+- Empty states.
+- Error states.
+- Toast notifications.
+- Accessible forms.
+- Mobile-friendly tables.
+- Fast page loading.
+
+Do not overload the interface with unnecessary animations.
+
+# 15. PERFORMANCE AND SECURITY
+
+Implement:
+
+- Lazy loading.
+- Pagination.
+- Optimized Firestore queries.
+- Appropriate Firestore indexes.
+- Firebase security rules.
+- Input validation.
+- Safe HTML rendering.
+- Authentication state management.
+- Secure file uploads.
+- Rate limiting for sensitive operations.
+- Server-side role verification.
+- Secure subscription validation.
+- Error logging.
+- Graceful error handling.
+- Offline fallback.
+- Data backup strategy.
+
+Never allow students to modify their own role, premium status, XP balance, ban status or other protected fields.
+
+# 16. ADDITIONAL ADVANCED FEATURES
+
+Also implement these useful features:
+
+- Study timetable generator.
+- Personal study calendar.
+- Daily task manager.
+- Assignment submission system.
+- Weekly performance reports.
+- PDF report generation.
+- Course certificates.
+- Student profile customization.
+- Profile photo upload.
+- Multi-language interface.
+- Hindi and English content support.
+- Frequently asked questions.
+- Contact and support system.
+- Website feedback system.
+- Admin activity logs.
+- Recently added courses.
+- Course recommendations.
+- Maintenance mode.
+- Website backup and recovery tools.
+
+# 17. DATABASE ARCHITECTURE
+
+Design a clean and scalable Firestore architecture.
+
+Use suitable collections for:
+
+- users
+- courses
+- subjects
+- chapters
+- content
+- tests
+- questions
+- testAttempts
+- bookmarks
+- notes
+- flashcards
+- doubts
+- announcements
+- notifications
+- subscriptions
+- payments
+- achievements
+- leaderboards
+- studySessions
+- assignments
+- adminLogs
+
+Do not blindly migrate existing collections.
+
+First inspect my current database structure, identify existing collections and fields, and create a backward-compatible migration plan.
+
+# 18. FINAL TESTING REQUIREMENTS
+
+Before delivering the project, verify:
+
+- Registration.
+- Login.
+- Logout.
+- Password reset.
+- Student dashboard.
+- Admin dashboard.
+- Premium access.
+- Free access.
+- Video playback.
+- PDF access.
+- Test submission.
+- Result calculation.
+- Notes saving.
+- Bookmark saving.
+- Doubt submission.
+- File uploads.
+- Notifications.
+- Mobile responsiveness.
+- Firestore permissions.
+- Netlify deployment.
+- Offline functionality.
+
+Provide clear test instructions for every feature that requires Firebase configuration.
+
+# 19. FINAL DELIVERY
+
+Deliver:
+
+1. Complete updated project ZIP.
+2. Updated HTML files.
+3. Updated CSS files.
+4. Updated JavaScript files.
+5. Firebase security rules.
+6. Firebase Cloud Functions.
+7. Database migration scripts.
+8. Required Firestore indexes.
+9. Updated README.
+10. Firebase setup instructions.
+11. Netlify deployment instructions.
+12. Feature implementation report.
+13. Testing report.
+14. List of features that still require external API keys or configuration.
+
+IMPORTANT FINAL INSTRUCTION:
+
+Work directly on my existing project.
+
+Do not create a completely unrelated new website.
+
+Preserve my existing Ajay Academy branding, existing educational content, existing categories and existing functionality.
+
+First inspect the project and identify bugs, then implement improvements in small, testable stages.
+
+If a feature requires external credentials, paid services or additional configuration, explain that clearly instead of pretending it works.
+
+Prioritize stability, security, usability and data integrity over simply adding a large number of features.

@@ -1,0 +1,29 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn(){ return request.auth != null; }
+    function profile(){ return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data; }
+    function active(){ return signedIn() && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) && profile().isBanned != true; }
+    function admin(){ return active() && profile().role == 'admin'; }
+    function okFile(maxMb){ return request.resource.size < maxMb * 1024 * 1024 && request.resource.contentType.matches('image/(jpeg|png|webp)|application/pdf'); }
+
+    // profile photo, note images — private to the owner
+    match /users/{uid}/{allPaths=**} {
+      allow read: if active() && request.auth.uid == uid;
+      allow create, update: if active() && request.auth.uid == uid && okFile(10);
+      allow delete: if active() && request.auth.uid == uid;
+    }
+    // doubt / assignment attachments — readable by signed-in students, writable only by the owner
+    match /doubts/{uid}/{file} {
+      allow read: if active();
+      allow create: if active() && request.auth.uid == uid && okFile(5);
+      allow delete: if active() && request.auth.uid == uid;
+    }
+    // admin-managed public assets (course thumbnails etc.)
+    match /public/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if admin() && request.resource.size < 10 * 1024 * 1024;
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

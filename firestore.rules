@@ -1,0 +1,146 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn(){ return request.auth != null; }
+    function profilePath(uid){ return /databases/$(database)/documents/users/$(uid); }
+    function hasProfile(){ return signedIn() && exists(profilePath(request.auth.uid)); }
+    function prof(){ return get(profilePath(request.auth.uid)).data; }
+    function active(){ return hasProfile() && prof().isBanned != true; }
+    function admin(){ return active() && prof().role == 'admin'; }
+    function teacher(){ return active() && prof().role == 'teacher'; }
+    function staff(){ return admin() || teacher(); }
+    function premium(){
+      return active() && (staff() || (prof().isPremium == true &&
+        (!('premiumExpiry' in prof()) || prof().premiumExpiry == null || prof().premiumExpiry > request.time)));
+    }
+    function teacherMayUse(cat){
+      return !('assignedExams' in prof()) || prof().assignedExams == null || prof().assignedExams.size() == 0 || cat in prof().assignedExams;
+    }
+    function safeUserCreate(){
+      return request.resource.data.keys().hasOnly(['name','email','role','isPremium','premiumExpiry','xp','level','streak','dailyGoal','lastActive','isBanned','createdAt'])
+        && request.resource.data.role == 'student' && request.resource.data.isPremium == false
+        && request.resource.data.isBanned == false && request.resource.data.xp == 0
+        && request.resource.data.level == 1 && request.resource.data.streak == 0;
+    }
+
+    // ---------- users ----------
+    match /users/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid && safeUserCreate();
+      // a user can always read their own profile (needed to show the "account disabled" message and to bootstrap a new account)
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      // students may change ONLY these fields. role / isPremium / premiumExpiry / isBanned / xp / level / streak are never listed,
+      // so they can only be changed by an admin (or the Admin SDK in Cloud Functions).
+      allow update: if admin() || (active() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','email','dailyGoal','lastActive','preferences','theme','language','profileData']));
+      allow delete: if admin();
+
+      match /{subcollection}/{docId} {
+        allow read: if active() && (request.auth.uid == uid || admin())
+          && subcollection in ['progress','notes','bookmarks','mistakes','attempts','mentorData','flashcards','studyLog','tasks','plans','revisions','focusSessions','logins','fcmTokens','notifications'];
+        allow create: if active() && request.auth.uid == uid
+          && subcollection in ['progress','notes','bookmarks','mistakes','attempts','mentorData','flashcards','studyLog','tasks','plans','revisions','focusSessions','logins','fcmTokens'];
+        allow update: if active() && request.auth.uid == uid
+          && subcollection in ['progress','notes','bookmarks','mistakes','mentorData','flashcards','studyLog','tasks','plans','revisions','focusSessions','fcmTokens'];
+        allow delete: if active() && request.auth.uid == uid
+          && subcollection in ['progress','notes','bookmarks','mistakes','mentorData','flashcards','studyLog','tasks','plans','revisions','focusSessions','fcmTokens'];
+        // admin may reset learning data of a student
+        allow delete: if admin() && subcollection in ['progress','studyLog','revisions','tasks','focusSessions','attempts'];
+        // notifications: students may only flip "read"; admins may create (server functions use the Admin SDK)
+        allow update: if active() && request.auth.uid == uid && subcollection == 'notifications'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+        allow create: if admin() && subcollection == 'notifications';
+      }
+    }
+    // admin analytics (collection-group queries)
+    match /{path=**}/attempts/{id} { allow read: if admin(); }
+    match /{path=**}/progress/{id} { allow read: if admin(); }
+
+    // ---------- learning content ----------
+    match /content/{contentId} {
+      // free students must query with where('isPremiumOnly','==',false); staff/premium may read everything
+      allow read: if active() && (resource.data.isPremiumOnly != true || premium());
+      allow create, update, delete: if admin();
+    }
+    match /contentDrafts/{id} {
+      allow read: if admin() || (teacher() && resource.data.createdBy == request.auth.uid);
+      allow create: if admin() || (teacher() && request.resource.data.createdBy == request.auth.uid && teacherMayUse(request.resource.data.cat));
+      allow update, delete: if admin() || (teacher() && resource.data.createdBy == request.auth.uid);
+    }
+    match /contentArchive/{id} { allow read, write: if admin(); }
+    match /contentHistory/{id} { allow read, create: if admin(); }
+    match /courses/{id} {
+      allow read: if active() && (resource.data.status == 'published' || admin());
+      allow create, update, delete: if admin();
+    }
+
+    // ---------- site ----------
+    match /announcements/{id} { allow read: if active(); allow create, update, delete: if admin(); }
+    match /siteContent/{id} { allow read: if active(); allow create, update, delete: if admin(); }
+    match /settings/{id} { allow read: if active(); allow write: if admin(); }
+    match /coupons/{id} { allow read, write: if admin(); }
+    match /leaderboards/{id} { allow read: if active(); allow write: if admin(); }
+    match /adminLogs/{id} {
+      allow read: if admin();
+      allow create: if staff() && request.resource.data.actorUid == request.auth.uid;
+    }
+
+    // ---------- doubts ----------
+    match /doubts/{id} {
+      allow read: if active();
+      allow create: if active() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerUid','authorName','text','subject','chapter','context','status','answered','upvotes','attachments','createdAt','updatedAt'])
+        && request.resource.data.status == 'open' && request.resource.data.answered == false && request.resource.data.upvotes == 0
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1500
+        && request.resource.data.attachments.size() <= 3;
+      allow update: if staff() || (active() && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text','status','bestCommentId','updatedAt'])
+        && request.resource.data.status in ['open','resolved']);
+      allow delete: if admin() || (active() && resource.data.ownerUid == request.auth.uid);
+      match /comments/{commentId} {
+        allow read: if active();
+        allow create: if active() && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['ownerUid','authorName','text','isStaff','createdAt'])
+          && request.resource.data.isStaff == staff()
+          && request.resource.data.text.size() <= 1000;
+        allow update, delete: if admin() || (active() && resource.data.ownerUid == request.auth.uid);
+      }
+      match /votes/{voter} {
+        allow read: if active();
+        allow create, delete: if active() && voter == request.auth.uid;
+      }
+    }
+
+    // ---------- assignments ----------
+    match /assignments/{id} {
+      allow read: if active();
+      allow create, update, delete: if staff();
+      match /submissions/{sid} {
+        allow read: if active() && (sid == request.auth.uid || staff());
+        allow create: if active() && sid == request.auth.uid && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.status == 'submitted'
+          && request.resource.data.keys().hasOnly(['ownerUid','name','text','attachments','status','late','submittedAt']);
+        allow update: if (active() && sid == request.auth.uid && resource.data.status in ['submitted','returned']
+          && request.resource.data.status == 'submitted'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text','attachments','status','late','submittedAt']))
+          || staff();
+      }
+    }
+
+    // ---------- support ----------
+    match /tickets/{id} {
+      allow read: if active() && (resource.data.ownerUid == request.auth.uid || admin());
+      allow create: if active() && request.resource.data.ownerUid == request.auth.uid && request.resource.data.status == 'open'
+        && request.resource.data.keys().hasOnly(['ownerUid','name','email','type','subject','message','status','priority','createdAt'])
+        && request.resource.data.message.size() <= 2000;
+      allow update, delete: if admin();
+    }
+
+    // ---------- server-written (Cloud Functions / Admin SDK only) ----------
+    match /payments/{id} { allow read: if active() && (resource.data.uid == request.auth.uid || admin()); allow write: if false; }
+    match /certificates/{id} { allow read: if active() && (resource.data.uid == request.auth.uid || admin()); allow write: if false; }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

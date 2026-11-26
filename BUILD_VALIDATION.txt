@@ -1,0 +1,8 @@
+Build validation (packager environment, no live Firebase):
+- node --check: script.js, sw.js, js/academy-features.js, js/admin-panel.js, js/config.js, functions/index.js — OK
+- JSON parse: manifest.json, firebase.json, firestore.indexes.json, functions/package.json — OK
+- index.html tag balance + local asset references (index.html, sw.js, manifest.json) — OK
+- tests/smoke.js (jsdom + fake Firestore): 19 student hubs, 12 admin tabs + 6 website sub-tabs, question-bank CSV validation,
+  4 question types (mcq/msq/nat/tf), SSC marking (+2/-0.5), shuffle-option answer mapping, resume-state persistence,
+  result analysis, practice mode, HTML sanitiser — ALL PASSED, 0 JS errors
+- NOT run: Firestore/Storage rules in the Emulator, Cloud Functions (emulator or deployed), real browser/mobile, Razorpay, AI provider, FCM push
